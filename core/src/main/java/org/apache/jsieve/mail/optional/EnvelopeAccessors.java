@@ -33,6 +33,14 @@ public interface EnvelopeAccessors {
      * receiver whose name is equal to the passed name. If no values are found
      * an empty List is returned.
      *
+     * <p>
+     * The "to" part holds a single value: the address of the RCPT command that
+     * caused the delivery to the user whose script is evaluated. When the mail
+     * has several recipients, the others must not be answered, whatever their
+     * order: only the data of that RCPT command is available to the script
+     * (RFC 5228 section 5.4).
+     * </p>
+     *
      * @param name
      * @return List
      * @throws SieveMailException
@@ -60,6 +68,14 @@ public interface EnvelopeAccessors {
      * the whitespace prefixes and suffixes of an envelope value name when
      * performing the match, as required by RFC 3028. Thus "From", "from ", "
      * From" and " from " are considered equal.
+     * </p>
+     *
+     * <p>
+     * The "to" part holds a single value: the address of the RCPT command that
+     * caused the delivery to the user whose script is evaluated. When the mail
+     * has several recipients, the others must not be answered, whatever their
+     * order: only the data of that RCPT command is available to the script
+     * (RFC 5228 section 5.4).
      * </p>
      *
      * @param name

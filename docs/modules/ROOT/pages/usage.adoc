@@ -142,8 +142,9 @@ phrases is found, ignoring the case of ASCII letters
 * Address parsing — `parseAddresses(String)`, returning ``MailAdapter.Address``es
 * Action handling — `addAction(Action)`, `getActions()` and `executeActions()`
 
-Implement `getEnvelopeFrom()` and `getEnvelopeTo()` from
-`org.apache.jsieve.mail.optional.EnvelopeAccessors` to support the optional `envelope` test.
+Implement `org.apache.jsieve.mail.optional.EnvelopeAccessors` to support the optional `envelope`
+test. Its `to` part is the single recipient the script is evaluated for, never the other
+recipients of the mail (RFC 5228 section 5.4).
 
 Two points deserve attention when implementing one:
 
