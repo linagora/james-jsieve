@@ -30,6 +30,8 @@ import org.apache.jsieve.utils.SieveMailAdapter;
 import org.junit.Before;
 import org.junit.Test;
 
+import javax.mail.internet.MimeMessage;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -394,5 +396,46 @@ public class BodyTest {
         String script = "require \"body\"; if body :comparator \"i;octet\" :contains \"wibble\" {throwTestException;}";
 
         JUnitUtils.interpret(sieveMailAdapter, script);
+    }
+
+    @Test(expected = ThrowTestException.TestException.class)
+    public void containsShouldMatchWhenAnyKeyIsFound() throws Exception {
+        String script = "require \"body\"; if body :contains [\"absent\", \"to match\"] {throwTestException;}";
+
+        JUnitUtils.interpret(mailWithBody("Some text to match."), script);
+    }
+
+    @Test
+    public void containsShouldNotMatchWhenNoKeyIsFound() throws Exception {
+        String script = "require \"body\"; if body :contains [\"absent\", \"missing\"] {throwTestException;}";
+
+        JUnitUtils.interpret(mailWithBody("Some text to match."), script);
+    }
+
+    @Test(expected = ThrowTestException.TestException.class)
+    public void containsShouldIgnoreTheAsciiCaseOfTheKey() throws Exception {
+        String script = "require \"body\"; if body :contains \"To MATCH\" {throwTestException;}";
+
+        JUnitUtils.interpret(mailWithBody("Some text to match."), script);
+    }
+
+    @Test(expected = ThrowTestException.TestException.class)
+    public void containsShouldIgnoreTheAsciiCaseOfTheBody() throws Exception {
+        String script = "require \"body\"; if body :contains \"to match\" {throwTestException;}";
+
+        JUnitUtils.interpret(mailWithBody("Some text TO Match."), script);
+    }
+
+    @Test
+    public void containsShouldNotIgnoreTheCaseOutsideAscii() throws Exception {
+        String script = "require \"body\"; if body :contains \"\u00e9t\u00e9\" {throwTestException;}";
+
+        JUnitUtils.interpret(mailWithBody("\u00c9T\u00c9"), script);
+    }
+
+    private SieveMailAdapter mailWithBody(String body) throws Exception {
+        MimeMessage message = JUnitUtils.createMimeMessage();
+        message.setText(body, "UTF-8");
+        return new SieveMailAdapter(message);
     }
 }

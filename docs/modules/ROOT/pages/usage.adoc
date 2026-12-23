@@ -137,7 +137,8 @@ insensitive, as RFC 5228 requires) and `getHeaderNames()`
 * Body searches backing the `body` test — `isInBodyText`, `isInBodyRaw`, `isInBodyContent` for
 `:contains` with the default `i;ascii-casemap` comparator, and the default methods `getBodyText`,
 `getBodyRaw`, `getBodyContent` for every other match type and comparator (RFC 5173); these throw
-until the adapter implements them
+until the adapter implements them. The `isInBody*` searches answer true as soon as any one of the
+phrases is found, ignoring the case of ASCII letters
 * Address parsing — `parseAddresses(String)`, returning ``MailAdapter.Address``es
 * Action handling — `addAction(Action)`, `getActions()` and `executeActions()`
 

@@ -68,7 +68,7 @@ public class SieveMailAdapter implements MailAdapter {
      */
     private List<Action> fieldActions;
 
-    private String contentAsLowerCaseString;
+    private String contentAsUpperCaseString;
 
     /**
      * Constructor for SieveMailAdapter.
@@ -293,7 +293,7 @@ public class SieveMailAdapter implements MailAdapter {
     public boolean isInBodyText(List<String> phrasesCaseInsensitive) throws SieveMailException {
         try {
             for (String phrase : phrasesCaseInsensitive) {
-                if (contentAsText().contains(phrase.toLowerCase())) {
+                if (contentAsText().contains(AsciiCasemap.toAsciiUpperCase(phrase))) {
                     return true;
                 }
             }
@@ -327,10 +327,10 @@ public class SieveMailAdapter implements MailAdapter {
     }
 
     private String contentAsText() throws IOException, MessagingException {
-        if (contentAsLowerCaseString == null) {
-            contentAsLowerCaseString = getMessage().getContent().toString().toLowerCase();
+        if (contentAsUpperCaseString == null) {
+            contentAsUpperCaseString = AsciiCasemap.toAsciiUpperCase(getMessage().getContent().toString());
         }
-        return contentAsLowerCaseString;
+        return contentAsUpperCaseString;
     }
 
     public void setContext(SieveContext context) {}

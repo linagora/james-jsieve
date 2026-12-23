@@ -174,43 +174,59 @@ public interface MailAdapter {
     public String getContentType() throws SieveMailException;
 
     /**
-     * Is the given phrase found in the body text of this mail?
-     * This search should be case insensitive.
+     * Is any of the given phrases found in the body text of this mail?
+     * The phrases are the key list of the body test: the answer is true as
+     * soon as any one of them is found, not only when all of them are (RFC
+     * 5228 section 2.7.1).
+     * The search must ignore the case of the ASCII letters, and of them only,
+     * both in the phrases, given as the script spells them, and in the mail
+     * (i;ascii-casemap, RFC 4790 section 9.2).
      * The body test charges the evaluation, before calling it, with
      * {@link #getSize()} plus the length of the phrase for each phrase: the
      * search should be linear in the size of the mail for each phrase.
-     * @param phrasesCaseInsensitive the phrases to search
-     * @return true when the mail has a textual body and contains the phrase
-     * (case insensitive), false otherwise
+     * @param phrasesCaseInsensitive the phrases to search, any of which matches
+     * @return true when the mail has a textual body and contains at least one
+     * of the phrases (case insensitive), false otherwise
      * @throws SieveMailException when the search cannot be completed
      */
     public boolean isInBodyText(final List<String> phrasesCaseInsensitive) throws SieveMailException;
 
 
     /**
-     * Is the given phrase found in the body raw of this mail?
-     * This search should be case insensitive and the mail should not be decoded.
+     * Is any of the given phrases found in the body raw of this mail?
+     * The phrases are the key list of the body test: the answer is true as
+     * soon as any one of them is found, not only when all of them are (RFC
+     * 5228 section 2.7.1).
+     * The search must ignore the case of the ASCII letters, and of them only,
+     * both in the phrases, given as the script spells them, and in the mail
+     * (i;ascii-casemap, RFC 4790 section 9.2).
+     * The mail should not be decoded.
      * The body test charges the evaluation, before calling it, with
      * {@link #getSize()} plus the length of the phrase for each phrase: the
      * search should be linear in the size of the mail for each phrase.
-     * @param phrasesCaseInsensitive the phrases to search
-     * @return true when the mail has a textual body and contains the phrase
-     * (case insensitive), false otherwise
+     * @param phrasesCaseInsensitive the phrases to search, any of which matches
+     * @return true when the mail has a textual body and contains at least one
+     * of the phrases (case insensitive), false otherwise
      * @throws SieveMailException when the search cannot be completed
      */
     public boolean isInBodyRaw(final List<String> phrasesCaseInsensitive) throws SieveMailException;
 
 
     /**
-     * Is the given phrase found in the body contents of the specified content types of this mail?
-     * This search should be case insensitive.
+     * Is any of the given phrases found in the body contents of the specified content types of this mail?
+     * The phrases are the key list of the body test: the answer is true as
+     * soon as any one of them is found, not only when all of them are (RFC
+     * 5228 section 2.7.1).
+     * The search must ignore the case of the ASCII letters, and of them only,
+     * both in the phrases, given as the script spells them, and in the mail
+     * (i;ascii-casemap, RFC 4790 section 9.2).
      * The body test charges the evaluation, before calling it, with
      * {@link #getSize()} plus the length of the phrase for each phrase: the
      * search should be linear in the size of the mail for each phrase.
      * @param contentTypes Content types of the body parts we should search into.
-     * @param phrasesCaseInsensitive the phrases to search
-     * @return true when the mail has a textual body and contains the phrase
-     * (case insensitive), false otherwise
+     * @param phrasesCaseInsensitive the phrases to search, any of which matches
+     * @return true when the mail has a textual body and contains at least one
+     * of the phrases (case insensitive), false otherwise
      * @throws SieveMailException when the search cannot be completed
      */
     public boolean isInBodyContent(final List<String> contentTypes, final List<String> phrasesCaseInsensitive) throws SieveMailException;
